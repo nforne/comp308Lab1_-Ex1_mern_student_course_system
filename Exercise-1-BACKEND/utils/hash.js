@@ -1,5 +1,5 @@
-import { genSalt, hash as _hash, compare } from 'bcryptjs';
 import { randomBytes } from 'crypto';
+import { genSalt, hash as _hash, compare } from 'bcryptjs';
 
 const SALT_ROUNDS = Number(process.env.SALT_ROUNDS) || 10;
 

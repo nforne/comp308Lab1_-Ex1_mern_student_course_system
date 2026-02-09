@@ -1,13 +1,13 @@
 import { Router } from 'express';
 import studentCRUD from '../controllers/studentController.js';
-const { createStudent, listStudents, getStudentById, updateStudent, deleteStudent, listStudentCourses, listStudentsByCourse } = studentCRUD;
 import protect from '../middleware/authMiddleware.js';
 import roleGuard from '../middleware/roleMiddleware.js';
 import validationFn from '../middleware/validateMiddleware.js';
-const { validate } = validationFn;
 
 const router = Router();
 
+const { validate } = validationFn;
+const { createStudent, listStudents, getStudentById, updateStudent, deleteStudent, listStudentCourses, listStudentsByCourse } = studentCRUD;
 // Admin: create a new student
 router.post(
   '/',

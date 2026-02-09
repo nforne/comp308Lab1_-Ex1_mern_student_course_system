@@ -2,13 +2,10 @@
 // Reads credentials from environment variables:
 //   ADMIN_EMAIL, ADMIN_STUDENT_NUMBER, ADMIN_PASSWORD, ADMIN_FIRST_NAME, ADMIN_LAST_NAME
 // If any are missing, sensible defaults are used but a warning is logged.
+import logger from './logger.js';
+import pwHashFns from '../utils/hash.js';
 import Student from '../models/Student.js';
 
-import pwHashFns from '../utils/hash.js';
-const { hashPassword } = pwHashFns; 
-
-import logFns from './logger.js';
-const { info, warn, error } = logFns;
 
 async function createDefaultAdmin() {
   try {
@@ -25,12 +22,12 @@ async function createDefaultAdmin() {
     });
 
     if (existing) {
-      info('Admin account already exists; skipping default admin creation.');
+      logger.info('Admin account already exists; skipping default admin creation.');
       return;
     }
 
     // Hash the password and create the admin user
-    const hashed = await hashPassword(adminPassword);
+    const hashed = await pwHashFns.hashPassword(adminPassword);
 
     const admin = new Student({
       studentNumber: adminStudentNumber,
@@ -43,12 +40,12 @@ async function createDefaultAdmin() {
 
     await admin.save();
 
-    info(`Default admin created: email=${adminEmail} studentNumber=${adminStudentNumber}`);
+    logger.info(`Default admin created: email=${adminEmail} studentNumber=${adminStudentNumber}`);
     if (!process.env.ADMIN_PASSWORD) {
-      warn('Default admin password was used. Set ADMIN_PASSWORD in environment to a secure value.');
+      logger.warn('Default admin password was used. Set ADMIN_PASSWORD in environment to a secure value.');
     }
   } catch (err) {
-    error('Failed to create default admin user', err);
+    logger.error('Failed to create default admin user', err);
     // Do not throw here to avoid crashing the whole app on non-critical init failure
   }
 }

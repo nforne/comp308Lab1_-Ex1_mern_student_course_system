@@ -6,8 +6,8 @@ import connectDB from "./config/db.js";
 import errorHandler from "./middleware/errorHandler.js";
 import dotenv from "dotenv";
 import logger from "./config/logger.js";
-dotenv.config();
 
+dotenv.config();
 const app = express();
 
 // Connect to DB and run startup tasks
